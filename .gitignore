@@ -1,0 +1,6 @@
+.git
+__pycache__
+config.ini
+test_processor.ipynb
+lotto_history.xls
+lotto_mail.log
