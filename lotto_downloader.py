@@ -10,7 +10,7 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, UnexpectedAlertPresentException
-from webdriver_manager.chrome import ChromeDriverManager
+import platform
 
 class LottoDownloader:
     def __init__(self, download_dir="./"):
@@ -37,7 +37,16 @@ class LottoDownloader:
 
     def start_driver(self):
         print("Starting Browser...")
-        service = Service(ChromeDriverManager().install())
+        #aarch64 여부확인
+        is_arm = platform.machine() in ("aarch64","arm64")
+        if is_arm:
+            # system chromium, chromedriver사용
+            self.options.binary_location = "/usr/bin/chromium-browser"
+            service = Service(executable_path="/usr/bin/chromedriver")
+        else:
+            from webdriver_manager.chrome import ChromeDriverManager
+            service = Service(ChromeDriverManager().install())
+
         self.driver = webdriver.Chrome(service=service, options=self.options)
         self.driver.implicitly_wait(10)
 
